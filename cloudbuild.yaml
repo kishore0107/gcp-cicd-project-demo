@@ -28,3 +28,6 @@ steps:
 images:
   - 'us-central1-docker.pkg.dev/$PROJECT_ID/gcp-cicd-project-demo/myapp:$BUILD_ID'
 
+options:
+  pool:
+    name: 'projects/mylab-516314/locations/us-central1/workerPools/private-wrk-pool1'

@@ -1,0 +1,33 @@
+
+steps:
+
+  # STEP 1: Install dependencies and test
+  - name: 'python:3.11-slim'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - |
+        pip install -r requirements.txt
+        python -c "import app; print('Application test passed')"
+
+  # STEP 2: Build Docker image
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-t'
+      - 'us-central1-docker.pkg.dev/$PROJECT_ID/gcp-cicd-project-demo/myapp:$BUILD_ID'
+      - '.'
+
+  # STEP 3: Push Docker image
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'push'
+      - 'us-central1-docker.pkg.dev/$PROJECT_ID/gcp-cicd-project-demo/myapp:$BUILD_ID'
+
+# Specify image to store
+images:
+  - 'us-central1-docker.pkg.dev/$PROJECT_ID/gcp-cicd-project-demo/myapp:$BUILD_ID'
+
+options:
+  pool:
+    name: 'projects/mylab-516314/locations/us-central1/workerPools/private-wrk-pool1'
